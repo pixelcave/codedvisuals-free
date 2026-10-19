@@ -5,13 +5,13 @@
       "source": "pixelcave/skills",
       "sourceType": "github",
       "skillPath": "skills/codedvisuals/SKILL.md",
-      "computedHash": "81623efc881adaabf88d3abcdcbd9eccaff51c1b54db8c908637fea66f96ee35"
+      "computedHash": "1b17d78b39bb3631b02dfb4097af0968b41ce846d5c3d1a05e8e85115fe3d488"
     },
     "shadcn": {
       "source": "shadcn/ui",
       "sourceType": "github",
       "skillPath": "skills/shadcn/SKILL.md",
-      "computedHash": "d04e43ec01e921558b93bb8046c14a42a22556689a2827243df900825a4e1604"
+      "computedHash": "7859e9a064940a1a0010c992b63e4633c4f5f39ed367a23c16f24029816b1703"
     }
   }
 }
