@@ -230,7 +230,7 @@ function BrandTile() {
             codedvisuals.com
           </span>
           <span className="text-xs text-muted-foreground">
-            100+ more in the full library
+            145+ more in the full library
           </span>
         </div>
         {/* END Meta */}

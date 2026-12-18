@@ -1,17 +1,19 @@
 {
-  "version": 1,
   "skills": {
     "codedvisuals": {
-      "source": "pixelcave/skills",
-      "sourceType": "github",
+      "commit": "fbd221f1a0939c4d95c2642b394dda47c66a459e",
+      "computedHash": "5650b2bb28b27cf893c1758b395151aeac5a36147c866763e231717801bfdb21",
       "skillPath": "skills/codedvisuals/SKILL.md",
-      "computedHash": "1b17d78b39bb3631b02dfb4097af0968b41ce846d5c3d1a05e8e85115fe3d488"
+      "source": "pixelcave/skills",
+      "sourceType": "github"
     },
     "shadcn": {
-      "source": "shadcn/ui",
-      "sourceType": "github",
+      "commit": "b19754fa65a9b47d361d1c4c3d4167505fdaf41c",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "skillPath": "skills/shadcn/SKILL.md",
-      "computedHash": "7859e9a064940a1a0010c992b63e4633c4f5f39ed367a23c16f24029816b1703"
+      "source": "shadcn/ui",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

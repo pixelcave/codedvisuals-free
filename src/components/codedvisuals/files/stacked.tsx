@@ -1,7 +1,7 @@
+import { cn } from "cn";
 import { motion, useInView } from "motion/react";
 import type { Variants } from "motion/react";
 import { useRef } from "react";
-import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
 /*  Category config                                                   */
@@ -307,14 +307,8 @@ export default function Stacked({
   const badgeText = label ?? `${count} files`;
 
   const ref = useRef<HTMLDivElement>(null);
-  const inViewOnce = useInView(ref, { once: true, amount: 0.5 });
-  const inViewRepeat = useInView(ref, { once: false, amount: 0.5 });
-  const isActive =
-    trigger === "mount"
-      ? true
-      : trigger === "inViewRepeat"
-        ? inViewRepeat
-        : inViewOnce;
+  const inView = useInView(ref, { once: trigger === "inView", amount: 0.5 });
+  const isActive = trigger === "mount" ? true : inView;
 
   const state = isActive ? "visible" : "hidden";
   const motionProps = animated

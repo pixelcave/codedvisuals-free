@@ -1,8 +1,8 @@
+import { cn } from "cn";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { motion, useInView } from "motion/react";
 import type { Variants } from "motion/react";
 import { useId, useRef } from "react";
-import { cn } from "@/lib/utils";
 
 interface SparklineProps {
   title?: string;
@@ -164,15 +164,9 @@ export default function Sparkline({
   className,
 }: SparklineProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inViewOnce = useInView(ref, { once: true, amount: 0.5 });
-  const inViewRepeat = useInView(ref, { once: false, amount: 0.5 });
+  const inView = useInView(ref, { once: trigger === "inView", amount: 0.5 });
   const fillId = useId();
-  const isActive =
-    trigger === "mount"
-      ? true
-      : trigger === "inViewRepeat"
-        ? inViewRepeat
-        : inViewOnce;
+  const isActive = trigger === "mount" ? true : inView;
 
   const state = isActive ? "visible" : "hidden";
   const motionProps = animated
@@ -274,12 +268,12 @@ export default function Sparkline({
                 <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="0%"
-                    stopColor="var(--color-chart-1)"
+                    stopColor="var(--chart-1)"
                     stopOpacity="0.3"
                   />
                   <stop
                     offset="100%"
-                    stopColor="var(--color-chart-1)"
+                    stopColor="var(--chart-1)"
                     stopOpacity="0"
                   />
                 </linearGradient>
@@ -295,7 +289,7 @@ export default function Sparkline({
               <motion.path
                 d={linePath}
                 fill="none"
-                stroke="var(--color-chart-1)"
+                stroke="var(--chart-1)"
                 strokeWidth={1.75}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -309,7 +303,7 @@ export default function Sparkline({
               style={{
                 left: `${(lastPoint[0] / CHART_WIDTH) * 100}%`,
                 top: `${(lastPoint[1] / CHART_HEIGHT) * 100}%`,
-                borderColor: "var(--color-chart-1)",
+                borderColor: "var(--chart-1)",
               }}
               variants={animated ? dotVariants : undefined}
               {...motionProps}

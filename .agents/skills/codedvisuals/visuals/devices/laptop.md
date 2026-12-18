@@ -18,7 +18,7 @@ Look for `components/codedvisuals/devices/laptop.tsx` under the project's source
 npx shadcn@latest add @codedvisuals/devices-laptop
 ```
 
-This uses the private registry (one time setup) and installs Motion and lucide-react if needed. See `SKILL.md` for the full setup and the copy and paste path, and `manual-setup.md` for projects without shadcn/ui.
+This uses the private registry (one time setup) and installs Motion, lucide-react, and cn if needed. See `SKILL.md` for the full setup and the copy and paste path, and `manual-setup.md` for projects without shadcn/ui.
 
 ## Props
 
@@ -26,12 +26,7 @@ Also supports the shared animation props (`animated`, `trigger`) and `className`
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `\| "landing"
-    \| "dashboard"
-    \| "windows"
-    \| "mac"
-    \| "lockscreen"
-    \| "screenshot"` | `"landing"` |
+| `variant` | `"landing" \| "dashboard" \| "windows" \| "mac" \| "lockscreen" \| "screenshot"` | `"landing"` |
 | `image` | `string` | - |
 | `time` | `string` | `"9:41"` |
 | `date` | `string` | `"Monday, May 25"` |

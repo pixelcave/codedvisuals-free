@@ -1,7 +1,7 @@
+import { cn } from "cn";
 import { motion, useInView } from "motion/react";
 import type { Variants } from "motion/react";
 import { useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 
 interface LogoOrbitProps {
   outerLogos?: React.ReactNode[];
@@ -135,16 +135,10 @@ export default function LogoOrbit({
   className,
 }: LogoOrbitProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inViewOnce = useInView(ref, { once: true, amount: 0.5 });
-  const inViewRepeat = useInView(ref, { once: false, amount: 0.5 });
+  const inView = useInView(ref, { once: trigger === "inView", amount: 0.5 });
   const [hovered, setHovered] = useState(false);
 
-  const entranceActive =
-    trigger === "mount"
-      ? true
-      : trigger === "inViewRepeat"
-        ? inViewRepeat
-        : inViewOnce;
+  const entranceActive = trigger === "mount" ? true : inView;
 
   const loopActive = orbit && (hover ? hovered : entranceActive);
 
@@ -197,7 +191,7 @@ export default function LogoOrbit({
         {...motionProps}
       >
         {/* Background pattern grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-muted)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-muted)_1px,transparent_1px)] mask-[radial-gradient(ellipse_35%_35%_at_50%_50%,#000_60%,transparent_100%)] bg-size-[36px_36px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--muted)_1px,transparent_1px),linear-gradient(to_bottom,var(--muted)_1px,transparent_1px)] mask-[radial-gradient(ellipse_35%_35%_at_50%_50%,#000_60%,transparent_100%)] bg-size-[36px_36px]" />
         {/* END Background pattern grid */}
 
         {/* Decorative rings */}
@@ -273,7 +267,7 @@ export default function LogoOrbit({
         {/* Logo */}
         {logo && (
           <motion.div
-            className="relative z-1 flex size-14 items-center justify-center rounded-full border bg-card shadow-[0_0_2rem_var(--color-primary)]/15 dark:shadow-[0_0_2rem_var(--color-primary)]/30"
+            className="relative z-1 flex size-14 items-center justify-center rounded-full border bg-card shadow-[0_0_2rem_var(--primary)]/15 dark:shadow-[0_0_2rem_var(--primary)]/30"
             variants={animated ? logoVariants : undefined}
           >
             {logo}

@@ -1,8 +1,8 @@
+import { cn } from "cn";
 import { Bell as BellIcon } from "lucide-react";
 import { motion, useInView } from "motion/react";
 import type { Variants } from "motion/react";
 import { useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 
 interface BellProps {
   count?: number;
@@ -99,16 +99,10 @@ export default function Bell({
   className,
 }: BellProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inViewOnce = useInView(ref, { once: true, amount: 0.5 });
-  const inViewRepeat = useInView(ref, { once: false, amount: 0.5 });
+  const inView = useInView(ref, { once: trigger === "inView", amount: 0.5 });
   const [hovered, setHovered] = useState(false);
 
-  const entranceActive =
-    trigger === "mount"
-      ? true
-      : trigger === "inViewRepeat"
-        ? inViewRepeat
-        : inViewOnce;
+  const entranceActive = trigger === "mount" ? true : inView;
 
   const loopActive = hover ? hovered : entranceActive;
 
